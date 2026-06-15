@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: astropsyche-backend
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: /data/astropsyche.db
+      - key: FRONTEND_URL
+        sync: false   # You'll fill this in after Vercel deploy
+    disk:
+      name: astropsyche-data
+      mountPath: /data
+      sizeGB: 1
